@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Engineer @ Example Ltd (demo) — Interview Prep</title>
+<style>
+  /* ============ v3 design system: Claude-style warm palette ============ */
+  :root{
+    --bg:#FAF9F5; --card:#FFFFFF; --line:#EAE4DB;
+    --ink:#1F1E1D; --mut:#63605A; --faint:#A6A199;
+    --acc:#D97757; --acc-soft:#F8EAE2; --acc-ink:#B0572E; /* terracotta accent */
+    --green:#188A54; --green-soft:#E9F4EC;
+    --amber:#B26E00; --amber-soft:#F9F1DF;
+    --red:#C0392B;   --red-soft:#FAECE9;
+    --hl:#F9E3A9;    /* marker-pen highlight */
+    --r:14px; --shadow:0 1px 2px rgba(60,45,30,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,"SF Pro Text",Inter,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:15px; line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* language modes: default = candidate's NATIVE language; .keep = always visible
+     (English spoken scripts). Every translated node carries .en or .zh (or your pair). */
+  body.lang-en .zh{display:none!important}
+  body.lang-zh .en{display:none!important}
+  body.lang-both .zh{color:var(--mut)}
+  .keep{display:block!important}
+
+  /* ===== sticky top bar: numbered scrollable chips + language toggle =====
+     (never rely on a left sidebar — it disappears in narrow panes) */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px}
+  .mark{width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;flex:none}
+  .chips{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex:none;font-size:12.5px;font-weight:600;color:var(--mut);text-decoration:none;padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .chips a:hover{background:var(--bg)}
+  .chips a.active{background:var(--acc-soft);color:var(--acc-ink)}
+  .chips a b{font-weight:800;font-size:10.5px;color:var(--faint);margin-right:4px}
+  .chips a.active b{color:var(--acc)}
+  .lang{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px;flex:none}
+  .lang button{border:0;background:transparent;padding:4px 11px;border-radius:999px;font-size:12px;cursor:pointer;color:var(--mut);font-weight:600}
+  .lang button.on{background:var(--ink);color:#fff}
+
+  /* ===== layout & typography ===== */
+  main{max-width:920px;margin:0 auto;padding:36px 20px 100px}
+  section{margin-bottom:64px;scroll-margin-top:64px}
+  h1{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .h-sec{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;padding-top:8px}
+  .h-sec .n{font-size:13px;font-weight:800;color:var(--acc)}
+  .h-sec h2{font-size:20px;font-weight:750;letter-spacing:-.01em}
+  .h-sub{color:var(--mut);font-size:13.5px;margin-bottom:20px}
+  h3{font-size:15px;font-weight:700;margin:22px 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  ul{padding-left:20px}li{margin-bottom:8px}
+  a{color:var(--acc)} b{font-weight:650}
+
+  /* hero */
+  .kicker{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .meta{color:var(--mut);font-size:13.5px;margin:8px 0 22px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+  .stat .v{font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .stat .l{font-size:12px;color:var(--mut);margin-top:3px;line-height:1.5}
+  .pos{border-left:3px solid var(--acc);background:var(--acc-soft);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:16px 0 26px;font-size:14.5px}
+
+  /* "THIS INTERVIEW" battle card — render when round type & duration are confirmed */
+  .battle{border:1.5px solid var(--acc);background:linear-gradient(180deg,#FFF,var(--acc-soft));border-radius:var(--r);padding:20px 24px;margin:0 0 26px}
+  .battle h3{margin-top:0;display:flex;align-items:center;gap:10px}
+  .battle .bdg{font-size:11px;font-weight:800;color:#fff;background:var(--acc);border-radius:999px;padding:3px 11px;letter-spacing:.03em}
+
+  /* TOC card grid (the report's index — mandatory, all screen widths) */
+  .toc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .toc a{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 17px;box-shadow:var(--shadow);transition:border-color .15s}
+  .toc a:hover{border-color:var(--acc)}
+  .toc .tn{font-size:12px;font-weight:800;color:var(--acc);padding-top:2px}
+  .toc .tt{display:block;font-size:14px;font-weight:700;line-height:1.4}
+  .toc .td{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.55}
+
+  /* components */
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;margin:0 6px 6px 0;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
+  .pill.a{background:var(--acc-soft);border-color:transparent;color:var(--acc-ink)}
+  .st{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .st.ok{background:var(--green-soft);color:var(--green)}
+  .st.mid{background:var(--amber-soft);color:var(--amber)}
+  .st.gap{background:var(--red-soft);color:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+  tr:last-child td{border-bottom:0}
+  .script{background:#FCFCFD;border:1px solid var(--line);border-radius:10px;padding:18px 20px;font-size:14.5px;line-height:1.95;margin:10px 0}
+  .script-zh{font-size:13px;color:var(--mut);padding:0 4px;margin-bottom:8px}
+  .note{border-left:3px solid var(--line);padding:8px 16px;font-size:13px;color:var(--mut);margin:12px 0}
+  .note b{color:var(--ink)}
+  .timer{height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+  .timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--amber) 85%,var(--red));border-radius:99px}
+  .q{font-weight:700;font-size:14px;line-height:1.55}
+  .qa{padding:16px 0;border-bottom:1px solid var(--line)}
+  .qa:last-child{border-bottom:0;padding-bottom:0}
+  .tag{font-size:11px;font-weight:700;color:var(--acc-ink);background:var(--acc-soft);border-radius:5px;padding:2px 8px;white-space:nowrap}
+  .ver{font-size:10.5px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:5px;padding:1px 7px;vertical-align:middle}
+  .inf{font-size:10.5px;font-weight:700;color:var(--amber);background:var(--amber-soft);border-radius:5px;padding:1px 7px;vertical-align:middle}
+  .tl{position:relative;padding-left:24px}
+  .tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .tl-i{position:relative;margin-bottom:22px}
+  .tl-i::before{content:"";position:absolute;left:-22px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
+
+  /* emphasis system — use deliberately, ~3–6 per section max */
+  .hl{background:linear-gradient(180deg,transparent 55%,var(--hl) 55%);padding:0 2px;border-radius:2px} /* must-remember */
+  .em-o{color:var(--acc-ink);font-weight:700}  /* key claims */
+  .crit{color:var(--red);font-weight:700}      /* few truly critical warnings/goals */
+
+  .src{font-size:12.5px;color:var(--mut)}
+  .top-link{display:inline-block;margin-top:10px;font-size:12px;color:var(--faint);text-decoration:none}
+  @media print{.topbar{display:none}main{padding:10px}.card,.stat{box-shadow:none;break-inside:avoid}}
+  @media (max-width:720px){.grid2,.grid3,.toc{grid-template-columns:1fr}main{padding:24px 14px 80px}}
+</style>
+</head>
+<body class="lang-zh">
+
+<div class="topbar"><div class="topbar-in">
+  <div class="mark">EX</div>
+  <div class="chips" id="chips"><a href="#s1"><b>01</b><span class="zh">核心三问</span><span class="en">Core 3</span></a><a href="#s2"><b>02</b><span class="zh">匹配矩阵</span><span class="en">Fit matrix</span></a><a href="#s3"><b>03</b><span class="zh">行为题</span><span class="en">Behavioral</span></a><a href="#s4"><b>04</b><span class="zh">技术题</span><span class="en">Technical</span></a><a href="#s5"><b>05</b><span class="zh">轮次+反问</span><span class="en">Rounds</span></a><a href="#s6"><b>06</b><span class="zh">公司情报</span><span class="en">Intel</span></a></div>
+  <div class="lang">
+    <button data-lang="lang-zh" class="on">中文</button>
+    <button data-lang="lang-en">EN</button>
+    <button data-lang="lang-both">双语</button>
+  </div>
+</div></div>
+
+<main>
+<section id="s0">
+  <p class="kicker">面试准备报告 · Interview prep · 2026-12-05 · DEMO DATA</p>
+  <h1>Data Engineer · Example Ltd</h1>
+  <p class="meta">Data Platform team · Christchurch (hybrid) · Candidate: Alex Morgan · Interview in English</p>
+
+  <div class="grid3">
+    <div class="stat"><div class="v">78%</div><div class="l"><span class="zh">简历与 JD 匹配度（7 项要求里 5 项强、2 项部分）</span><span class="en">CV ↔ JD match (5 strong, 2 partial of 7)</span></div></div>
+    <div class="stat"><div class="v">60 / 40</div><div class="l"><span class="zh">JD 权重：数据管道 / 沟通协作</span><span class="en">JD weight: pipelines / collaboration</span></div></div>
+    <div class="stat"><div class="v">Tech · 45 min</div><div class="l"><span class="zh">本轮：技术面，两位面试官</span><span class="en">This round: technical, two interviewers</span></div></div>
+  </div>
+
+  <div class="pos"><span class="zh">一句话定位：</span><span class="en">Positioning: </span><span class="hl">the engineer who already moved a reporting team from spreadsheets to tested Python pipelines</span>, <span class="em-o">ready to do the same at Example Ltd's scale</span>.</div>
+
+  <div class="battle">
+    <h3><span class="bdg">本场作战卡 / THIS INTERVIEW</span> Technical · 45 min</h3>
+    <ul style="margin:0">
+      <li><span class="zh">面试官：数据平台负责人 + 一位资深工程师，会追问「为什么这样设计」。</span><span class="en">Interviewers: platform lead + a senior engineer. Expect “why this design?” follow-ups.</span></li>
+      <li><span class="zh">必问：SQL 窗口函数、增量加载、数据质量怎么测。</span><span class="en">Must-ask: SQL window functions, incremental loads, testing data quality.</span></li>
+      <li><span class="zh">每题控制在 2 分钟内，先结论后细节。</span><span class="en">Two minutes per answer: conclusion first, detail second.</span></li>
+      <li><span class="crit"><span class="zh">本轮唯一目标：讲清楚一条你亲手搭的管道，从数据源到报表。</span><span class="en">The one goal: walk through one pipeline you built, source to dashboard.</span></span></li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:0">目录 / Contents</h3>
+  <div class="toc">
+    <a href="#s1"><span class="tn">01</span><span><span class="tt">核心三问 / Core 3</span><span class="td">60 秒自我介绍逐字稿、为什么选这家公司、为什么选这个岗位</span></span></a>
+    <a href="#s2"><span class="tn">02</span><span><span class="tt">匹配矩阵 / Fit matrix</span><span class="td">JD 每一条要求 ↔ 简历里的证据，强 / 部分 / 缺口，以及怎么补</span></span></a>
+    <a href="#s3"><span class="tn">03</span><span><span class="tt">行为题 STAR</span><span class="td">8 道题，每道对上一段真实经历，结果带数字</span></span></a>
+    <a href="#s4"><span class="tn">04</span><span><span class="tt">技术题库 / Technical</span><span class="td">按 JD 权重排序：SQL、管道设计、数据质量、云</span></span></a>
+    <a href="#s5"><span class="tn">05</span><span><span class="tt">轮次计划 + 反问</span><span class="td">每一轮怎么准备、问面试官什么、本地面试文化提示</span></span></a>
+    <a href="#s6"><span class="tn">06</span><span><span class="tt">公司与团队 / Intel</span><span class="td">公司快照、团队技术栈信号，已核实与推断分开标注</span></span></a>
+  </div>
+</section>
+
+<section id="s1">
+  <div class="h-sec"><span class="n">01</span><h2>核心三问 / The Core 3</h2></div>
+  <p class="h-sub"><span class="zh">背逻辑，不背翻译。英文逐字稿在所有模式下都显示。</span><span class="en">Memorise the logic, not a translation.</span></p>
+  <div class="card">
+    <h3 style="margin-top:0">① 60-second self-intro <span class="tag">~35 seconds aloud</span></h3>
+    <div class="timer"><i></i></div>
+    <div class="script keep">I'm Alex, a data engineer with four years in reporting and analytics. At my last team I replaced <span class="hl">twelve hand-built spreadsheets</span> with Python and SQL pipelines that run every morning, with tests on every table. Reports that took two days now take <span class="em-o">twenty minutes</span>. I like the unglamorous part: making data trustworthy. Example Ltd is moving its platform to the cloud, and that is exactly the work I want to do next.</div>
+    <p class="script-zh zh">逻辑：我是谁 → 一件代表作（12 张表 → 自动管道）→ 数字（2 天 → 20 分钟）→ 我在意什么 → 为什么是你们。</p>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="h-sec"><span class="n">02</span><h2>匹配矩阵 / Fit matrix</h2></div>
+  <div class="card">
+    <table>
+      <tr><th>JD requirement</th><th>Your evidence</th><th>Status</th><th>Talking point</th></tr>
+      <tr><td>SQL, incl. window functions</td><td>Daily reporting queries, 4 years</td><td><span class="st ok">Strong</span></td><td>Ranked weekly sales with ROW_NUMBER</td></tr>
+      <tr><td>Python pipelines</td><td>12 spreadsheets → scheduled jobs</td><td><span class="st ok">Strong</span></td><td>2 days → 20 minutes</td></tr>
+      <tr><td>Cloud data warehouse</td><td>Course project only</td><td><span class="st mid">Partial</span></td><td>Name the course, show the repo</td></tr>
+      <tr><td>Streaming (Kafka)</td><td>None yet</td><td><span class="st gap">Gap</span></td><td>Explain batch vs stream; a weekend demo</td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<script>
+  document.querySelectorAll('.lang button').forEach(b=>{
+    b.onclick=()=>{
+      document.body.className=b.dataset.lang;
+      document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));
+    };
+  });
+  const links=[...document.querySelectorAll('#chips a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const spy=()=>{
+    let i=-1;
+    secs.forEach((s,j)=>{if(s&&s.getBoundingClientRect().top<90)i=j;});
+    links.forEach((a,j)=>a.classList.toggle('active',j===i));
+    if(i>=0)links[i].scrollIntoView({block:'nearest',inline:'nearest'});
+  };
+  addEventListener('scroll',spy,{passive:true});spy();
+</script>
+</body>
+</html>

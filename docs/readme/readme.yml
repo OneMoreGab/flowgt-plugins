@@ -1,0 +1,67 @@
+# readme-kit spec · colours from the two plugins' report templates:
+#   primary #2563eb = interview-analysis report accent (InterviewAnalysis/skills/interview-analysis/assets/report_template.html)
+#   accent  #D97757 = interview-prep report terracotta (--acc in InterviewPreparationSkill/skills/interview-prep/assets/report-template.html)
+name: FlowGT Job-Hunt Toolkit
+kicker: Claude Code plugin marketplace · 2 plugins
+glyph: "GT"
+tagline: Two plugins for job seekers in New Zealand. One gets you ready before the interview; one tells you what happened after it.
+tags: [interview prep report, interview debrief, bilingual 中文 / English, one install command]
+colors:
+  primary: "#2563eb"
+  accent: "#D97757"
+
+architecture:
+  title: One catalogue file points at two skill repositories
+  columns:
+    - title: This repository
+      arrow: points to
+      items:
+        - {name: marketplace.json, note: "A catalogue: the name “flowgt” and where each plugin lives", highlight: true}
+        - {name: README.md, note: "What you are reading"}
+    - title: The plugins (their own repos)
+      arrow: write
+      items:
+        - {name: interview-prep, note: "InterviewPreparationSkill: JD + CV in, prep report out", highlight: true}
+        - {name: interview-analysis, note: "InterviewAnalysis: transcript + CV in, scored debrief out", highlight: true}
+    - title: What you get
+      items:
+        - {name: Before the interview, note: "Questions you will be asked, a 60-second self-intro, fit table"}
+        - {name: After the interview, note: "Eight scores, filler-word counts, what to say next time"}
+  caption: This repo holds no skill code. Claude Code reads the catalogue and fetches each plugin from its own GitHub repository.
+
+flow:
+  title: From install to your first report
+  steps:
+    - {title: Add the catalogue, text: "claude plugin marketplace add GabrielPower1969/flowgt-plugins"}
+    - {title: Install, text: "One command per plugin, or just the one you need."}
+    - {title: Before, text: "“Here is the JD and my CV” starts interview-prep."}
+    - {title: After, text: "“Here is my interview transcript” starts interview-analysis."}
+    - {title: Open the report, text: "One HTML file per job, saved on your own computer."}
+
+stats:
+  title: What the two plugins contain
+  tiles:
+    - {value: "2", label: "plugins, each in its own repository"}
+    - {value: "9", label: "required sections in a prep report"}
+    - {value: "18", label: "sections in a debrief report"}
+    - {value: "8", label: "dimensions scored 1–5 in a debrief"}
+  bars_title: "Lines in each plugin's skill folder"
+  bars:
+    - {label: "interview-analysis (5 files)", value: 1230, highlight: true}
+    - {label: "interview-prep (6 files)", value: 577}
+  unit: ""
+  source: "wc -l over git ls-files skills/ in each plugin repo; section counts from report-spec.md and the debrief template."
+
+terminal:
+  title: Checking the catalogue with Claude Code
+  lines:
+    - "$ claude plugin validate ."
+    - "Validating marketplace manifest: …/flowgt-plugins/.claude-plugin/marketplace.json"
+    - ""
+    - "✔ Validation passed"
+    - ""
+    - "$ claude plugin marketplace list"
+    - "Configured marketplaces:"
+    - "  …"
+    - "  ❯ flowgt"
+    - "    Source: GitHub (GabrielPower1969/flowgt-plugins)"
