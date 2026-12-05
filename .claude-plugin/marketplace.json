@@ -9,14 +9,14 @@
       "description": "面试之前用：给它 JD 和简历，出一份中英双语的准备报告 —— 可能被问什么、你的哪段经历能对上、公司文化要注意什么、60 秒自我介绍逐字稿。",
       "author": { "name": "Gabriel Chen" },
       "category": "productivity",
-      "source": { "source": "github", "repo": "GabrielPower1969/InterviewPreparationSkill" }
+      "source": { "source": "github", "repo": "OneMoreGab/InterviewPreparationSkill" }
     },
     {
       "name": "interview-analysis",
       "description": "面试之后用：把录音转写喂进去，出一份带评分的 HTML 复盘 —— 八维评分卡、口头语逐词统计、逐段精读、下次怎么说。",
       "author": { "name": "Gabriel Chen" },
       "category": "productivity",
-      "source": { "source": "github", "repo": "GabrielPower1969/InterviewAnalysis" }
+      "source": { "source": "github", "repo": "OneMoreGab/InterviewAnalysis" }
     }
   ]
 }

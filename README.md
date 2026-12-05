@@ -37,7 +37,7 @@ Before: you read the job ad, guess the questions, and afterwards replay the call
 In a terminal, with Claude Code installed:
 
 ```bash
-claude plugin marketplace add GabrielPower1969/flowgt-plugins
+claude plugin marketplace add OneMoreGab/flowgt-plugins
 claude plugin install interview-prep@flowgt
 claude plugin install interview-analysis@flowgt
 ```
@@ -59,8 +59,8 @@ Start a new Claude Code session and just say what you need. No commands to remem
 **No Claude Code?** Both plugin repositories include an `AGENTS.md`, so Codex, Cursor or ChatGPT can read them after a plain clone. interview-prep also ships Cursor and ChatGPT versions in `adapters/`.
 
 ```bash
-git clone https://github.com/GabrielPower1969/flowgt-interview-prep.git
-git clone https://github.com/GabrielPower1969/flowgt-interview-analysis.git
+git clone https://github.com/OneMoreGab/flowgt-interview-prep.git
+git clone https://github.com/OneMoreGab/flowgt-interview-analysis.git
 ```
 
 ## 5 · The architecture in plain words
@@ -70,8 +70,8 @@ Think of it as **a shop's shelf label.** The label (this repository) says what i
 | Part | In plain words | Where in the code |
 |---|---|---|
 | The shelf label | One JSON file: the catalogue name `flowgt`, the two plugin names, a one-line description each, and the GitHub repo each one comes from | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) |
-| Before the interview | Reads the JD and your CV, researches the company, writes a bilingual prep report: likely questions, a fit table, a 60-second self-intro | [InterviewPreparationSkill](https://github.com/GabrielPower1969/flowgt-interview-prep) |
-| After the interview | Reads your transcript and CV, counts filler words with code, scores eight dimensions, writes a debrief with timestamps | [InterviewAnalysis](https://github.com/GabrielPower1969/flowgt-interview-analysis) |
+| Before the interview | Reads the JD and your CV, researches the company, writes a bilingual prep report: likely questions, a fit table, a 60-second self-intro | [InterviewPreparationSkill](https://github.com/OneMoreGab/flowgt-interview-prep) |
+| After the interview | Reads your transcript and CV, counts filler words with code, scores eight dimensions, writes a debrief with timestamps | [InterviewAnalysis](https://github.com/OneMoreGab/flowgt-interview-analysis) |
 | The demo pages | Two finished reports filled with made-up data, so you can see the output before installing | [`docs/demo/`](docs/demo/) |
 
 **Follow one install:** `claude plugin marketplace add` downloads the **shelf label** and remembers it as `flowgt`. `claude plugin install interview-prep@flowgt` looks up `interview-prep` on that label, finds the repo it points to, and installs the skill from there. In your next session, Claude Code sees the skill's description and starts it when you mention a JD and a CV. The report is written as one HTML file in your folder.
@@ -91,7 +91,7 @@ Think of it as **a shop's shelf label.** The label (this repository) says what i
 **怎么装：**
 
 ```bash
-claude plugin marketplace add GabrielPower1969/flowgt-plugins
+claude plugin marketplace add OneMoreGab/flowgt-plugins
 claude plugin install interview-prep@flowgt
 claude plugin install interview-analysis@flowgt
 ```

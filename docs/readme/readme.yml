@@ -32,7 +32,7 @@ architecture:
 flow:
   title: From install to your first report
   steps:
-    - {title: Add the catalogue, text: "claude plugin marketplace add GabrielPower1969/flowgt-plugins"}
+    - {title: Add the catalogue, text: "claude plugin marketplace add OneMoreGab/flowgt-plugins"}
     - {title: Install, text: "One command per plugin, or just the one you need."}
     - {title: Before, text: "“Here is the JD and my CV” starts interview-prep."}
     - {title: After, text: "“Here is my interview transcript” starts interview-analysis."}
@@ -64,4 +64,4 @@ terminal:
     - "Configured marketplaces:"
     - "  …"
     - "  ❯ flowgt"
-    - "    Source: GitHub (GabrielPower1969/flowgt-plugins)"
+    - "    Source: GitHub (OneMoreGab/flowgt-plugins)"
